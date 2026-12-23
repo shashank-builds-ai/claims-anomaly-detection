@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claims-anomaly-detection"
+version = "0.1.0"
+description = "Healthcare claims fraud/waste/abuse anomaly detection: upcoding, duplicates, impossible days, unbundling, peer-group z-scores. Synthetic data only, standard library only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shashank Narayandas" }]
+keywords = ["healthcare", "claims", "anomaly-detection", "fraud-detection", "payer-analytics"]
+
+[project.scripts]
+claims-anomaly = "claims_anomaly.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["claims_anomaly*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
